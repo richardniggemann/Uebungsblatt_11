@@ -38,15 +38,19 @@ public class H2_main {
 
     public static int fibonacciCached(int n) {
         if (n == 1 || n == 2) return F_DEFAULT;
-        int cachedValue = fibonacciCache[n];
-        if (cachedValue != 0) {
-            return cachedValue;
+        if (n < fibonacciCache.length) {
+            int cachedValue = fibonacciCache[n];
+            if (cachedValue != 0) {
+                return cachedValue;
+            }
         }
         int first = fibonacciCached(n - 1);
         int second = fibonacciCached(n - 2);
         int current = first + second;
 
-        fibonacciCache[n] = current;
+        if (n < fibonacciCache.length) {
+            fibonacciCache[n] = current;
+        }
         return current;
     }
 
