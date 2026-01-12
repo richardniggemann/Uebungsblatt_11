@@ -21,13 +21,13 @@ public class H3_main {
         int[] result = new int[left.length + right.length];
         int leftIndex = 0;
         int rightIndex = 0;
-        int i = 0;
         while (leftIndex < left.length || rightIndex < right.length) {
+            int i = rightIndex + leftIndex;
             if (leftIndex < left.length && (rightIndex >= right.length || left[leftIndex] <= right[rightIndex])) {
-                result[rightIndex + leftIndex] = left[leftIndex];
+                result[i] = left[leftIndex];
                 leftIndex++;
             } else {
-                result[rightIndex + leftIndex] = right[rightIndex];
+                result[i] = right[rightIndex];
                 rightIndex++;
             }
         }
